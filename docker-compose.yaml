@@ -1,0 +1,55 @@
+version: "3.9"
+
+services:
+  servidor-ubuntu:
+    image: ubuntu:22.04
+    command: tail -f /dev/null
+    volumes:
+      - ubuntu_data:/data
+    networks:
+      - rede_ubuntu_postgres
+    depends_on:
+      - postgres-db
+
+  postgres-db:
+    image: postgres:14
+    environment:
+      POSTGRES_USER: usuario
+      POSTGRES_PASSWORD: senha123
+      POSTGRES_DB: meubanco
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - rede_ubuntu_postgres
+
+  servidor-centos:
+    image: centos:7
+    command: tail -f /dev/null
+    volumes:
+      - centos_data:/data
+    networks:
+      - rede_centos_mysql
+    depends_on:
+      - mysql-db
+
+  mysql-db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: meudb
+      MYSQL_USER: usuario2
+      MYSQL_PASSWORD: senha456
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - rede_centos_mysql
+
+volumes:
+  ubuntu_data:
+  centos_data:
+  postgres_data:
+  mysql_data:
+
+networks:
+  rede_ubuntu_postgres:
+  rede_centos_mysql:
